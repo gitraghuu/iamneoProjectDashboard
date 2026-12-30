@@ -2,7 +2,8 @@
 
 A password-protected, view-only dashboard for faculty and trainers. It shows project guidance data for UG Sem 8 and PG Sem 4 from a Google Sheet.
 
-![Overview tab](docs/overview.png)
+<img width="1899" height="859" alt="image" src="https://github.com/user-attachments/assets/8905b1f4-076b-44a7-a35c-80bda8f71eaa" />
+
 
 ## Features
 
