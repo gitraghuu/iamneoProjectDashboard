@@ -176,7 +176,7 @@ function draw(){
   const nums=(list.find(r=>r.includes('Project No.')||r.includes('Group No'))||[]).map(h=>h==='Project No.'||h==='Group No');
   const course=(list.find(r=>r.some(v=>/^\s*(Course|(Student)?Program(me)?)\b/i.test(v)))||[]).map(h=>/^\s*(Course|(Student)?Program(me)?)\b/i.test(h));
   t.className=/^Review/.test(cur)?'review':'';
-  const drop=cur==='Project Titles Final V3'?(list.find(r=>r.includes('IamNeo Topic'))||[]).map(h=>/^\s*(s\.?\s*no\.?|group\s*no\.?|group\s*name|company.*)\s*$/i.test(h)):[];
+  const drop=cur==='Project Titles Final V3'?(list.find(r=>r.includes('IamNeo Topic'))||[]).map(h=>/^\s*(s\.?\s*no\.?|group\s*no\.?|group\s*name|company.*)\s*$/i.test(h)):cur==='External Marks Rubrics'?(list.find(r=>r.some(v=>/^\s*marks awarded/i.test(v)))||[]).map(h=>/^\s*marks awarded/i.test(h)):[];
   list.forEach(row=>{
     const member=lead.get(row),group=size.get(member?member.first:row),key=words.get(member?member.first:row)||row;
     if(row.some(v=>/^Link for Live/i.test(v)))return;
@@ -216,8 +216,8 @@ function draw(){
       if(v==='Present'||v==='Absent')td.classList.add(v)});
   });
   t.classList.toggle('att',cur==='Attendance V3');
-  t.classList.toggle('fit',cur==='Project Titles Final V3');
-  $('wrap').classList.toggle('full',cur==='Project Titles Final V3');
+  t.classList.toggle('fit',cur==='Project Titles Final V3'||/^Review/.test(cur));
+  $('wrap').classList.toggle('full',cur==='Project Titles Final V3'||/^Review/.test(cur));
   if(cur==='Attendance V3')freeze();
 }
 function freeze(){

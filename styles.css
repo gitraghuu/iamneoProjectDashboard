@@ -121,3 +121,16 @@ table.fit td,table.fit td.wide,table.fit td.nm,table.fit td.course{white-space:n
 table.fit td.wide{width:24%}
 table.fit td.nm{width:17%}
 }
+@media (min-width:900px){
+table.fit.review{font-size:12px}
+table.fit.review td,table.fit.review tr.h td,table.fit.review tr.h td.wide,table.fit.review td.num{padding:9px 4px;min-width:0;letter-spacing:0}
+table.fit.review tr.h td{font-size:11px;overflow-wrap:normal}
+table.fit.review td.wide{width:14%}
+table.fit.review td.nm{width:11%}
+table.fit.review td.title{padding:18px}
+}
+@media (min-width:900px) and (max-width:1440px){
+table.fit.review{font-size:11px}
+table.fit.review td,table.fit.review tr.h td,table.fit.review tr.h td.wide,table.fit.review td.num{padding:8px 3px}
+table.fit.review tr.h td{font-size:10px;overflow-wrap:anywhere}
+}
