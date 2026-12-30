@@ -216,6 +216,8 @@ function draw(){
       if(v==='Present'||v==='Absent')td.classList.add(v)});
   });
   t.classList.toggle('att',cur==='Attendance V3');
+  t.classList.toggle('fit',cur==='Project Titles Final V3');
+  $('wrap').classList.toggle('full',cur==='Project Titles Final V3');
   if(cur==='Attendance V3')freeze();
 }
 function freeze(){

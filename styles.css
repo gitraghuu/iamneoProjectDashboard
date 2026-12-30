@@ -115,3 +115,9 @@ dialog{background:var(--c);border:1px solid var(--l);border-radius:24px;padding:
 .stat{display:grid;grid-template-columns:minmax(0,1.3fr) 1fr 48px;gap:12px;align-items:center;padding:9px 0}.stat small{display:block;color:#8b8b94}.duo{margin-bottom:16px}#over>.member{background:var(--c);border-color:var(--l)}
 dialog .close{position:sticky;top:0;float:right;margin:0 0 8px 12px;z-index:2;background:#1f1f23}
 .proj{border-top:1px solid var(--l);padding:14px 0}.proj small{display:block;color:#8b8b94;margin-top:4px}dialog h2{font-size:17px;margin:0 0 16px}
+#wrap.full{margin-left:16px;margin-right:16px}
+@media (min-width:900px){
+table.fit td,table.fit td.wide,table.fit td.nm,table.fit td.course{white-space:normal;min-width:0;max-width:none;padding:12px 9px;overflow-wrap:break-word}
+table.fit td.wide{width:24%}
+table.fit td.nm{width:17%}
+}
