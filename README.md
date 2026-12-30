@@ -2,17 +2,22 @@
 
 A password-protected, view-only dashboard for faculty and trainers. It shows project guidance data for UG Sem 8 and PG Sem 4 from a Google Sheet.
 
+![Overview tab](docs/overview.png)
+
 ## Features
 
-- Overview with attendance summary, charts and a ranked student list
-- Students List, Project Titles, Attendance, Review UG, Review PG and External Marks Rubrics tabs
-- Student popup with project title and group members
-- Search by name or enrollment number
+- Overview with project counts, review progress, domains and research types. The UG, PG, team and individual cards open project lists
+- Students & Attendance with attendance summary, daily chart, fixed columns and lists for students below 40% or never present
+- Project Titles, Review UG, Review PG and External Marks Rubrics tabs
+- Student popup with project title, group members and remarks
+- Search by name or enrollment number on the table tabs
 - Checks the sheet for changes every 60 seconds
 
 ## Files
 
-- `index.html`: the dashboard page
+- `index.html`: page structure
+- `styles.css`: design
+- `app.js`: dashboard logic
 - `api/data.js`: Vercel function that checks the password and reads the sheet
 - `package.json`: dependencies
 
