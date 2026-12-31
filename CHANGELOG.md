@@ -1,7 +1,22 @@
 # Changelog
 
 ## Latest updates
-These replace some older entries below.
+
+### Reviews
+- Combined Review UG and Review PG into one Reviews menu with UG Review Marks and PG Review Marks buttons.
+- Fitted the review tables to the screen width on screens 900 pixels and wider. Long text wraps.
+- Hid the "Online Review due to unavailability" comment on the dashboard. The sheet keeps it.
+
+### Project Titles
+- Fitted the table to the screen width on screens 900 pixels and wider. Long names, courses and titles wrap.
+
+### External Marks Rubrics
+- Removed the Marks Awarded column from the UG and PG views.
+
+### Documentation
+- Added an Overview screenshot and updated the feature list in the README.
+
+## Previous updates
 - New cleaner design.
 - Merged Students List into Students & Attendance and moved it next to Overview.
 - Attendance summary and daily chart moved from Overview to Students & Attendance.
