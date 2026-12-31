@@ -137,8 +137,8 @@ function overview(q,o,st,move){
 function draw(){
   const move=shown!==cur;shown=cur;
   $('app').className='app '+(move?'anim':'');
-  $('nav').replaceChildren(...['Overview',...Object.keys(data).filter(k=>k!=='Students List V3').sort((x,y)=>(y==='Attendance V3')-(x==='Attendance V3'))].map(n=>{
-    const b=el('button',n===cur?'on':'',n.replace(' V3','').replace('Titles Final','Titles').replace('Attendance','Students & Attendance'));b.onclick=()=>{cur=n;$('q').value='';draw()};return b;}));
+  $('nav').replaceChildren(...['Overview',...Object.keys(data).filter(k=>k!=='Students List V3'&&k!=='Review PG V3').sort((x,y)=>(y==='Attendance V3')-(x==='Attendance V3'))].map(n=>{
+    const b=el('button',n===cur||(/^Review/.test(n)&&/^Review/.test(cur))?'on':'',/^Review/.test(n)?'Reviews':n.replace(' V3','').replace('Titles Final','Titles').replace('Attendance','Students & Attendance'));b.onclick=()=>{cur=n;$('q').value='';draw()};return b;}));
   const q=$('q').value.toLowerCase(),t=$('t'),o=$('over'),st=$('stats');
   t.textContent='';o.textContent='';st.textContent='';
   const over=cur==='Overview';
@@ -147,6 +147,9 @@ function draw(){
   if(over){overview('',o,st,move);return}
   if(cur==='Attendance V3')attendance(o,st,move);
   let list=data[cur]||[];
+  if(/^Review/.test(cur)){
+    [['Review UG V3','UG Review Marks'],['Review PG V3','PG Review Marks']].forEach(([k,label])=>{const b=el('button',cur===k?'on tab':'tab',label);b.onclick=()=>{cur=k;draw()};o.append(b)});
+  }
   if(cur==='Attendance V3'){
     const isStudent=r=>/^\d{8,}$/.test(r[1]);
     const pct=r=>{const p=r.filter(v=>v==='Present').length,n=p+r.filter(v=>v==='Absent').length;return n?100*p/n:-1};
