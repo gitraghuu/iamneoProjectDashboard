@@ -181,6 +181,7 @@ function draw(){
   t.className=/^Review/.test(cur)?'review':'';
   const drop=cur==='Project Titles Final V3'?(list.find(r=>r.includes('IamNeo Topic'))||[]).map(h=>/^\s*(s\.?\s*no\.?|group\s*no\.?|group\s*name|company.*)\s*$/i.test(h)):cur==='External Marks Rubrics'?(list.find(r=>r.some(v=>/^\s*marks awarded/i.test(v)))||[]).map(h=>/^\s*marks awarded/i.test(h)):[];
   list.forEach(row=>{
+    if(/^Review/.test(cur))row.forEach((v,c)=>{if(/^\s*Online Review due to unavailability/i.test(v))row[c]=''});
     const member=lead.get(row),group=size.get(member?member.first:row),key=words.get(member?member.first:row)||row;
     if(row.some(v=>/^Link for Live/i.test(v)))return;
     if(cur==='Attendance V3'&&row.some(v=>/Students Attendance List/i.test(v)))return;
