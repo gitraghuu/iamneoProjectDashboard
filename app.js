@@ -65,6 +65,16 @@ function showList(title,list){
   });
   d.prepend(close);if(!d.open)d.showModal();d.scrollTop=0;
 }
+function showDay(iso,rows){
+  const d=$('dlg'),close=el('button','close','Close');close.onclick=()=>d.close();
+  const [y,m,day]=iso.split('-');
+  d.replaceChildren(close,el('h2','',`Present on ${+day} ${'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[m-1]} ${y}: ${rows.length} students`));
+  rows.forEach(r=>{
+    const b=el('button','member');b.append(el('b','',r[2]),el('div','','Enrollment: '+r[1]));
+    b.onclick=()=>info(r[1]);d.append(b);
+  });
+  if(!d.open)d.showModal();d.scrollTop=0;
+}
 function attendance(o,st,move){
   const s=students(),p=s.reduce((a,x)=>a+x.p,0),n=s.reduce((a,x)=>a+x.n,0);
   st.append(card('Students',String(s.length),'',0,move),
@@ -78,8 +88,10 @@ function attendance(o,st,move){
   });
   const rows=data['Attendance V3']||[],head=rows.find(r=>r.includes('EnrollmentNo'))||[],marks=rows.filter(r=>isId(r[1]));
   const panel=el('div','panel'),cols=el('div','cols');
-  head.map((d,c)=>{if(!/^\d{4}-/.test(d))return;const y=marks.filter(r=>r[c]==='Present').length,m=y+marks.filter(r=>r[c]==='Absent').length;if(m)return {d:d.slice(8)+'/'+d.slice(5,7),y,pct:100*y/m}}).filter(Boolean).slice(-14).forEach((x,i)=>{
-    const c=el('div','col','',i),bar=el('i');bar.style.height=x.pct*.75+'%';c.append(el('span','',String(x.y)),bar,el('span','',x.d));cols.append(c)});
+  head.map((d,c)=>{if(!/^\d{4}-/.test(d))return;const y=marks.filter(r=>r[c]==='Present').length,m=y+marks.filter(r=>r[c]==='Absent').length;if(m)return {col:c,iso:d,d:d.slice(8)+'/'+d.slice(5,7),y,pct:100*y/m}}).filter(Boolean).slice(-14).forEach((x,i)=>{
+    const c=el('div','col','',i),bar=el('i');bar.style.height=x.pct*.75+'%';c.append(el('span','',String(x.y)),bar,el('span','',x.d));cols.append(c);
+    const open=()=>showDay(x.iso,marks.filter(r=>r[x.col]==='Present'));
+    c.tabIndex=0;c.style.cursor='pointer';c.setAttribute('role','button');c.onclick=open;c.onkeydown=e=>{if(e.key==='Enter')open()}});
   panel.append(el('h2','','Students present per day'),cols);o.append(panel);
 }
 function showProjects(title,list){
